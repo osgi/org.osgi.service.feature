@@ -34,8 +34,9 @@ tck.range: ${range;[===,==+);${version_cleanup;${1}}}
 	bnd.identity;id='org.osgi.test.cases.feature';version='${tck.range;${revision}}',\
 	bnd.identity;id='org.apache.felix.feature';version='${tck.range;${org.apache.felix.feature.version}}',\
 	bnd.identity;id='org.json';version='${tck.range;${org.json.version}}',\
-	bnd.identity;id='org.apache.geronimo.specs.geronimo-json_1.1_spec';version='${tck.range;${geronimo-json_1.1_spec.version}}',\
-	bnd.identity;id='org.apache.johnzon.core';version='${tck.range;${johnzon-core.version}}',\
+	bnd.identity;id='jakarta.json-api';version='${tck.range;${jakarta.json-api.version}}',\
+	bnd.identity;id='org.eclipse.parsson';version='${tck.range;${org.eclipse.parsson.version}}',\
+	bnd.identity;id='org.apache.aries.spifly.dynamic.bundle';version='${tck.range;${org.apache.aries.spifly.dynamic.bundle.version}}',\
 	bnd.identity;id='org.apache.felix.cm.json';version='${tck.range;${org.apache.felix.cm.json.version}}',\
 	bnd.identity;id='assertj-core';version='${tck.range;${assertj.version}}',\
 	bnd.identity;id='junit-jupiter-api';version='${tck.range;${junit-jupiter.version}}',\
@@ -57,6 +58,7 @@ tck.range: ${range;[===,==+);${version_cleanup;${1}}}
 # change update it with: mvn bnd-resolver:resolve
 -runbundles: \
 	assertj-core;version='${tck.range;${assertj.version}}',\
+	jakarta.json-api;version='${tck.range;${jakarta.json-api.version}}',\
 	junit-jupiter-api;version='${tck.range;${junit-jupiter.version}}',\
 	junit-jupiter-engine;version='${tck.range;${junit-jupiter.version}}',\
 	junit-jupiter-params;version='${tck.range;${junit-jupiter.version}}',\
@@ -66,16 +68,16 @@ tck.range: ${range;[===,==+);${version_cleanup;${1}}}
 	net.bytebuddy.byte-buddy;version='${tck.range;${byte-buddy.version}}',\
 	net.bytebuddy.byte-buddy-agent;version='${tck.range;${byte-buddy.version}}',\
 	org.apache.aries.spifly.dynamic.bundle;version='${tck.range;${org.apache.aries.spifly.dynamic.bundle.version}}',\
-	org.apache.aries.util;version='${tck.range;${org.apache.aries.util.version}}',\
 	org.apache.felix.cm.json;version='${tck.range;${org.apache.felix.cm.json.version}}',\
 	org.apache.felix.feature;version='${tck.range;${org.apache.felix.feature.version}}',\
-	org.apache.geronimo.specs.geronimo-json_1.1_spec;version='${tck.range;${geronimo-json_1.1_spec.version}}',\
-	org.apache.johnzon.core;version='${tck.range;${johnzon-core.version}}',\
+	org.eclipse.parsson;version='${tck.range;${org.eclipse.parsson.version}}',\
 	org.json;version='${tck.range;${org.json.version}}',\
 	org.mockito.mockito-core;version='${tck.range;${mockito.version}}',\
 	org.objectweb.asm;version='${tck.range;${asm.version}}',\
-	org.objectweb.asm.commons;version='${tck.range;${asm-commons.version}}',\
-	org.objectweb.asm.tree;version='[5.0.3,5.0.4)',\
+	org.objectweb.asm.commons;version='${tck.range;${asm.version}}',\
+	org.objectweb.asm.tree;version='${tck.range;${asm.version}}',\
+	org.objectweb.asm.tree.analysis;version='${tck.range;${asm.version}}',\
+	org.objectweb.asm.util;version='${tck.range;${asm.version}}',\
 	org.objenesis;version='${tck.range;${objenesis.version}}',\
 	org.opentest4j;version='${tck.range;${opentest4j.version}}',\
 	org.osgi.service.feature;version='${tck.range;${revision}}',\

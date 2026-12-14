@@ -16,7 +16,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.json.spi.JsonProvider;
+import jakarta.json.spi.JsonProvider;
 
 import org.assertj.core.api.Assertions;
 import org.json.JSONException;
