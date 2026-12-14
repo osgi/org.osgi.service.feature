@@ -585,6 +585,13 @@ Feature f = builder.build();</programlisting>
     configurator syntax specifying the datatype with the configuration key is
     used, as in the above example. </para>
 
+    <para>If a configuration value contains a variable placeholder and its key
+    specifies a type, the value cannot be converted when the Feature is read.
+    The Feature Service must then retain the key including its type, for example
+    <code>org.osgi.service.http.port:Integer</code>, and the value as a
+    <code>String</code>. The type is applied by the entity that replaces the
+    variables, after the replacement.</para>
+
     <para>Multiple variables can be referenced for a single configuration or
     framework launching property value and variables may be combined with
     text. If no variable exist with the given name, then the <code>${</code>

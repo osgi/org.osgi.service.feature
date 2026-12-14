@@ -22,6 +22,7 @@ import org.assertj.core.api.Assertions;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONWriter;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -628,6 +629,74 @@ public class FeatureServiceTest {
 			featureAssert.hasConfigurationThat(pid)
 					.hasFactoryPid("factory.pid");
 
+		}
+
+		@Test
+		void read_config_typedValue_isConverted() throws Exception {
+			String json = "{ \"id\": \"g:a:v\", \"configurations\": { \"pid\": { "
+					+ "\"port:Integer\": \"8080\" } } }";
+
+			Feature feature = fs.readFeature(new StringReader(json));
+
+			assertThat(feature).hasConfigurationThat("pid")
+					.hasValuesThat()
+					.containsOnly(new SimpleEntry<String,Object>("port",
+							Integer.valueOf(8080)));
+		}
+
+		@Test
+		void read_config_untypedVariablePlaceholder_isRetained()
+				throws Exception {
+			String json = "{ \"id\": \"g:a:v\", "
+					+ "\"variables\": { \"db.username\": \"scott\" }, "
+					+ "\"configurations\": { \"pid\": { "
+					+ "\"username\": \"${db.username}-user\" } } }";
+
+			Feature feature = fs.readFeature(new StringReader(json));
+
+			assertThat(feature).hasConfigurationThat("pid")
+					.hasValuesThat()
+					.containsOnly(new SimpleEntry<String,Object>("username",
+							"${db.username}-user"));
+		}
+
+		@Test
+		@Disabled("FELIX-6903")
+		void read_config_typedVariablePlaceholder_isRetained()
+				throws Exception {
+			String json = "{ \"id\": \"g:a:v\", "
+					+ "\"variables\": { \"http.port\": 8080, \"http.enabled\": true }, "
+					+ "\"configurations\": { \"pid\": { "
+					+ "\"org.osgi.service.http.port:Integer\": \"${http.port}\", "
+					+ "\"enabled:Boolean\": \"${http.enabled}\" } } }";
+
+			Feature feature = fs.readFeature(new StringReader(json));
+
+			assertThat(feature).hasConfigurationThat("pid")
+					.hasValuesThat()
+					.containsOnly(
+							new SimpleEntry<String,Object>(
+									"org.osgi.service.http.port:Integer",
+									"${http.port}"),
+							new SimpleEntry<String,Object>("enabled:Boolean",
+									"${http.enabled}"));
+		}
+
+		@Test
+		@Disabled("FELIX-6903")
+		void read_config_typedPartialVariablePlaceholder_isRetained()
+				throws Exception {
+			String json = "{ \"id\": \"g:a:v\", "
+					+ "\"variables\": { \"port.suffix\": \"80\" }, "
+					+ "\"configurations\": { \"pid\": { "
+					+ "\"port:Integer\": \"80${port.suffix}\" } } }";
+
+			Feature feature = fs.readFeature(new StringReader(json));
+
+			assertThat(feature).hasConfigurationThat("pid")
+					.hasValuesThat()
+					.containsOnly(new SimpleEntry<String,Object>("port:Integer",
+							"80${port.suffix}"));
 		}
 
 	}
